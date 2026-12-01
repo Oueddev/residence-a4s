@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résidence A4S — Hôtel et restaurant, Ouagadougou</title>
+<meta name="description" content="Résidence A4S à Ouagadougou : 20 chambres climatisées, restaurant, jardin et terrasse. Réservation directe par WhatsApp, sans commission.">
+<meta name="theme-color" content="#14110F">
+<meta property="og:title" content="Résidence A4S — Ouagadougou">
+<meta property="og:description" content="Vingt chambres, un jardin, un restaurant. Réservation directe.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14110F;--ink2:#1E1A17;--cream:#F2EDE4;--brick:#B23A26;--sand:#E4DACA;--muted:#6E665C;--line:rgba(20,17,15,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;font-weight:600;margin:0;line-height:.92;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 26px}
+.tag{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--brick);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font-family:"Barlow Condensed";font-size:16px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:.2s}
+.btn:hover{background:var(--ink);color:var(--cream)}
+.b-fill{background:var(--ink);color:var(--cream)}
+.b-fill:hover{background:var(--brick);border-color:var(--brick)}
+.b-brick{background:var(--brick);color:#fff;border-color:var(--brick)}
+.b-brick:hover{background:var(--ink);border-color:var(--ink)}
+
+header{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--cream);border-bottom:1px solid rgba(255,255,255,.14)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px}
+.brand i{width:34px;height:34px;background:var(--brick);display:grid;place-items:center;font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:18px;color:#fff}
+.brand b{font-family:"Barlow Condensed";font-size:22px;letter-spacing:.18em;text-transform:uppercase}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,237,228,.8)}
+nav a:hover{color:#fff}
+.hd .btn{padding:11px 20px;font-size:14px;border-color:rgba(242,237,228,.5);color:var(--cream)}
+.hd .btn:hover{background:var(--cream);color:var(--ink)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
+.burger i{display:block;width:24px;height:2px;background:var(--cream);margin:5px 0}
+.sheet{position:fixed;inset:0;background:var(--ink);z-index:39;display:none;flex-direction:column;justify-content:center;padding:30px}
+.sheet.on{display:flex}
+.sheet a{color:var(--cream);font-family:"Barlow Condensed";font-size:34px;text-transform:uppercase;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+
+.hero{background:var(--ink);color:var(--cream);padding:0 0 0}
+.hero .top{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+.hero .txt{padding:76px 40px 70px 0}
+.hero h1{font-size:clamp(50px,7.4vw,104px)}
+.hero h1 span{color:var(--brick)}
+.hero p{max-width:44ch;color:rgba(242,237,228,.8);margin:22px 0 30px;font-size:17px}
+.hero .pic{position:relative;min-height:520px}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .pic .num{position:absolute;left:0;top:0;background:var(--brick);color:#fff;font-family:"Barlow Condensed";font-size:15px;letter-spacing:.2em;padding:10px 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.16)}
+.stats div{padding:26px 0 30px;border-right:1px solid rgba(255,255,255,.12)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:"Barlow Condensed";font-size:34px;line-height:1;color:#fff}
+.stats span{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,237,228,.6)}
+
+section{padding:96px 0}
+.h2{font-size:clamp(38px,5.4vw,72px);margin-top:12px}
+.lead{color:var(--muted);max-width:56ch;margin-top:16px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about img{width:100%;height:460px;object-fit:cover}
+.about p{color:var(--muted)}
+.rule{height:1px;background:var(--line);margin:26px 0}
+
+.rooms{background:var(--ink);color:var(--cream)}
+.rooms .lead{color:rgba(242,237,228,.7)}
+.rows{margin-top:40px;border-top:1px solid rgba(255,255,255,.16)}
+.row{display:grid;grid-template-columns:70px 1.4fr 1fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.row .n{font-family:"Barlow Condensed";font-size:20px;color:var(--brick)}
+.row img{width:100%;height:120px;object-fit:cover;order:3}
+.row h3{font-size:30px;color:#fff}
+.row p{margin:6px 0 0;font-size:14px;color:rgba(242,237,228,.65)}
+.row .btn{order:4}
+
+.serv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:42px}
+.serv div{padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.serv div:nth-child(3n){border-right:0}
+.serv b{font-family:"Barlow Condensed";font-size:22px;text-transform:uppercase;display:block;margin-bottom:6px}
+.serv p{margin:0;font-size:14.5px;color:var(--muted)}
+
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:42px}
+.gal button{border:0;padding:0;background:none;cursor:zoom-in;height:250px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .5s}
+.gal button:hover img{transform:scale(1.04)}
+.gal .wide{grid-column:span 2}
+.lb{position:fixed;inset:0;background:rgba(10,8,7,.97);display:none;place-items:center;z-index:100}
+.lb.on{display:grid}
+.lb img{max-width:94vw;max-height:88vh}
+.lb button{position:absolute;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;width:46px;height:46px;font-size:18px;cursor:pointer}
+.lb .x{top:20px;right:20px}.lb .p{left:20px;top:50%}.lb .n{right:20px;top:50%}
+
+.dark{background:var(--ink2);color:var(--cream);padding:56px 0}
+.dark .w{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.dark h2{font-size:clamp(32px,4vw,54px)}
+.dark p{color:rgba(242,237,228,.72);margin:14px 0 0}
+
+.book{background:var(--sand);padding:44px;margin-top:36px}
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
+.f{display:grid;gap:7px}
+.f label{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.f input,.f select{font-family:"Barlow";font-size:15.5px;padding:12px;border:1px solid rgba(20,17,15,.25);background:var(--cream);color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--brick)}
+.note{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+
+.faq{max-width:850px;margin:38px auto 0}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;background:none;border:0;padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:left;font-family:"Barlow Condensed";font-size:24px;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.q .pm{color:var(--brick);transition:.25s;font-size:22px;line-height:1}
+.q.on .pm{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s}
+.q .a p{margin:0 0 22px;color:var(--muted);font-size:15px}
+
+.access{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-top:40px}
+.card{padding:34px;border-right:1px solid var(--line)}
+.r{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:14.5px}
+.r:first-child{border-top:0}
+.r dt{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.r dd{margin:0}
+.mapcard{background:var(--ink);color:var(--cream);padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.mapcard b{font-family:"Barlow Condensed";font-size:30px;text-transform:uppercase}
+
+footer{background:var(--ink);color:rgba(242,237,228,.62);padding:52px 0 28px;font-size:14px}
+.fc{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px}
+footer b{color:var(--cream);font-family:"Barlow Condensed";font-size:20px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:10px}
+footer a{text-decoration:none;color:rgba(242,237,228,.9)}
+footer a:hover{color:var(--brick)}
+.legal{margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;opacity:.6;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:8px;padding:9px;background:rgba(20,17,15,.97)}
+.sticky a{flex:1;text-align:center;padding:13px;text-decoration:none;font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.12em;font-size:15px}
+.sticky .w{background:var(--brick);color:#fff}
+.sticky .t{border:1px solid rgba(255,255,255,.4);color:#fff}
+
+.rv{opacity:0;transform:translateY(18px);transition:.7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+ nav{display:none}.burger{display:block}
+ .hero .top{grid-template-columns:1fr}
+ .hero .txt{padding:52px 0 40px}
+ .hero .pic{min-height:300px;order:-1}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats div{border-right:0;border-bottom:1px solid rgba(255,255,255,.12);padding:18px 0}
+ .about{grid-template-columns:1fr;gap:28px}
+ .about img{height:320px}
+ .row{grid-template-columns:44px 1fr;gap:14px}
+ .row img{display:none}
+ .row .btn{order:0;grid-column:1/-1;justify-self:start}
+ .serv{grid-template-columns:1fr}
+ .serv div{border-right:0}
+ .gal{grid-template-columns:1fr 1fr}
+ .gal .wide{grid-column:span 2}
+ .dark .w{grid-template-columns:1fr}
+ .form{grid-template-columns:1fr 1fr}
+ .form .btn{grid-column:span 2}
+ .access{grid-template-columns:1fr}
+ .card{border-right:0;border-bottom:1px solid var(--line)}
+ .fc{grid-template-columns:1fr}
+ .book{padding:24px}
+ .sticky{display:flex}
+ body{padding-bottom:66px}
+ section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="w hd">
+    <a class="brand" href="#top"><i>A4</i><b>Résidence A4S</b></a>
+    <nav>
+      <a href="#maison">La résidence</a>
+      <a href="#chambres">Chambres</a>
+      <a href="#services">Services</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#acces">Accès</a>
+    </nav>
+    <a class="btn" href="#reserver">Réserver</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#maison">La résidence</a>
+  <a href="#chambres">Chambres</a>
+  <a href="#services">Services</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#acces">Accès</a>
+  <a href="#reserver" style="color:var(--brick)">Réserver</a>
+</div>
+
+<div class="hero" id="top">
+  <div class="w">
+    <div class="top">
+      <div class="txt">
+        <span class="tag">Hôtel · Restaurant · Ouagadougou</span>
+        <h1 style="margin-top:16px">Vingt<br>chambres,<br><span>un jardin.</span></h1>
+        <p>La Résidence A4S, sur l'axe de la N1 : des chambres simples et climatisées, un restaurant, et une cour plantée où le soir tombe doucement.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn b-brick" href="#reserver">Demander une chambre</a>
+          <a class="btn" style="border-color:rgba(242,237,228,.5);color:var(--cream)" href="#chambres">Voir les chambres</a>
+        </div>
+      </div>
+      <div class="pic">
+        <img src="img/hero.jpg" alt="Le jardin et la terrasse de la Résidence A4S">
+        <div class="num">N1 · Ouagadougou</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>20</b><span>Chambres</span></div>
+      <div><b>Oui</b><span>Restaurant</span></div>
+      <div><b>Jardin</b><span>Terrasse ombragée</span></div>
+      <div><b>Direct</b><span>Sans commission</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="maison">
+  <div class="w about rv">
+    <div>
+      <span class="tag">01 — La résidence</span>
+      <h2 class="h2">Simple,<br>et bien tenu.</h2>
+      <p>Vingt chambres, un accueil, un restaurant et un jardin. La Résidence A4S joue la carte de l'essentiel : un lit propre, la climatisation, l'eau chaude, et une table à deux pas de la chambre.</p>
+      <p>Le jardin, avec ses palmiers et ses tables en terrasse, fait la différence : on y dîne le soir, à l'écart du bruit de l'axe.</p>
+      <div class="rule"></div>
+      <p style="font-size:14px">Les photos de cette page sont celles de l'établissement. Les tarifs ne sont pas publiés : ils se confirment à la réception.</p>
+    </div>
+    <img src="img/jardin.jpg" alt="Le jardin de la résidence">
+  </div>
+</section>
+
+<section class="rooms" id="chambres">
+  <div class="w rv">
+    <span class="tag">02 — Les chambres</span>
+    <h2 class="h2">Ce qu'on y trouve.</h2>
+    <p class="lead">Chaque chambre est climatisée, avec salle de bain privée et télévision. Les tarifs se confirment directement avec la réception, selon la saison.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="n">01</div>
+        <div><h3>La chambre double</h3><p>Un grand lit, une armoire, un bureau. Le format standard, pour une ou deux personnes.</p></div>
+        <img src="img/chambre-1.jpg" alt="Chambre double">
+        <a class="btn" style="border-color:rgba(242,237,228,.5);color:var(--cream)" data-wa="Bonjour, je voudrais le tarif et la disponibilité d'une chambre double à la Résidence A4S.">Tarif</a>
+      </div>
+      <div class="row">
+        <div class="n">02</div>
+        <div><h3>La chambre à deux lits</h3><p>Deux lits séparés, pour deux collègues en déplacement ou deux amis.</p></div>
+        <img src="img/chambre-2.jpg" alt="Chambre à deux lits">
+        <a class="btn" style="border-color:rgba(242,237,228,.5);color:var(--cream)" data-wa="Bonjour, je voudrais le tarif d'une chambre à deux lits à la Résidence A4S.">Tarif</a>
+      </div>
+      <div class="row">
+        <div class="n">03</div>
+        <div><h3>La chambre avec coin salon</h3><p>Un peu plus d'espace, une table et de quoi poser ses affaires pour plusieurs nuits.</p></div>
+        <img src="img/chambre-3.jpg" alt="Chambre avec coin salon">
+        <a class="btn" style="border-color:rgba(242,237,228,.5);color:var(--cream)" data-wa="Bonjour, quelles chambres sont disponibles à la Résidence A4S, et à quel tarif ?">Tarif</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="w rv">
+    <span class="tag">03 — Sur place</span>
+    <h2 class="h2">Les services.</h2>
+    <div class="serv">
+      <div><b>Restaurant</b><p>Une table sur place, en salle ou au jardin, ouverte selon le service du jour.</p></div>
+      <div><b>Climatisation</b><p>Dans toutes les chambres.</p></div>
+      <div><b>Wi-Fi</b><p>À confirmer à la réception selon la zone.</p></div>
+      <div><b>Jardin</b><p>Terrasse ombragée et tables pour le soir.</p></div>
+      <div><b>Parking</b><p>Stationnement sur place, à confirmer à l'arrivée.</p></div>
+      <div><b>Accueil</b><p>Joignable par téléphone et WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie" style="padding-top:0">
+  <div class="w rv">
+    <span class="tag">04 — En images</span>
+    <h2 class="h2">Sur place.</h2>
+    <div class="gal" id="gal">
+      <button class="wide"><img src="img/jardin.jpg" alt="Jardin"></button>
+      <button><img src="img/hero.jpg" alt="Terrasse"></button>
+      <button><img src="img/chambre-1.jpg" alt="Chambre"></button>
+      <button><img src="img/chambre-2.jpg" alt="Deux lits"></button>
+      <button><img src="img/chambre-3.jpg" alt="Chambre avec salon"></button>
+      <button><img src="img/table.jpg" alt="Tables du restaurant"></button>
+      <button><img src="img/lit.jpg" alt="Literie"></button>
+    </div>
+  </div>
+</section>
+
+<div class="dark">
+  <div class="w">
+    <div>
+      <span class="tag">Le soir</span>
+      <h2 style="margin-top:12px">On dîne dehors.</h2>
+      <p>Le jardin sert de salle à manger dès que la chaleur tombe : tables rondes, nappes vertes, éclairage bas. C'est le moment que les clients retiennent.</p>
+    </div>
+    <div><img src="img/table.jpg" alt="Tables dressées dans le jardin" style="width:100%;height:260px;object-fit:cover"></div>
+  </div>
+</div>
+
+<section id="reserver">
+  <div class="w rv">
+    <span class="tag">05 — Réservation</span>
+    <h2 class="h2">Demander une chambre.</h2>
+    <div class="book">
+      <form class="form" id="bf">
+        <div class="f"><label for="in">Arrivée</label><input type="date" id="in" required></div>
+        <div class="f"><label for="out">Départ</label><input type="date" id="out" required></div>
+        <div class="f"><label for="p">Personnes</label><select id="p"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <button class="btn b-fill" type="submit">Envoyer sur WhatsApp</button>
+      </form>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</section>
+
+<section id="questions" style="padding-top:0">
+  <div class="w">
+    <span class="tag">06 — Questions</span>
+    <h2 class="h2">Avant de venir.</h2>
+    <div class="faq" id="faq">
+      <div class="q"><button>Comment réserver ?<span class="pm">+</span></button><div class="a"><p>Par WhatsApp au +226 72 43 13 35, ou par téléphone. Donnez vos dates : la réception confirme la chambre et le tarif. Sans commission, sans prépaiement en ligne.</p></div></div>
+      <div class="q"><button>Quel est le tarif d'une nuit ?<span class="pm">+</span></button><div class="a"><p>Il dépend de la chambre et de la période. Nous ne publions pas de prix non confirmé par l'établissement : demandez-le dans votre message, il vous sera donné avant tout engagement.</p></div></div>
+      <div class="q"><button>Peut-on manger sur place ?<span class="pm">+</span></button><div class="a"><p>Oui, la résidence dispose d'un restaurant et d'une terrasse au jardin. Les horaires et la carte se confirment à la réception.</p></div></div>
+      <div class="q"><button>Le Wi-Fi est-il disponible ?<span class="pm">+</span></button><div class="a"><p>À confirmer à la réception selon la zone : nous préférons vous le dire franchement plutôt que de l'annoncer sans certitude.</p></div></div>
+      <div class="q"><button>Comment venir ?<span class="pm">+</span></button><div class="a"><p>La résidence se trouve sur l'axe de la N1, au plus code 89H9+J8M Ouagadougou. En taxi depuis le centre, comptez une quinzaine de minutes selon le trafic.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="acces" style="padding-top:0">
+  <div class="w rv">
+    <span class="tag">07 — Accès</span>
+    <h2 class="h2">Sur la N1.</h2>
+    <div class="access">
+      <div class="card">
+        <dl>
+          <div class="r"><dt>Adresse</dt><dd>N1, Ouagadougou (05 BP 6039)</dd></div>
+          <div class="r"><dt>Plus code</dt><dd>89H9+J8M Ouagadougou</dd></div>
+          <div class="r"><dt>WhatsApp</dt><dd>+226 72 43 13 35</dd></div>
+          <div class="r"><dt>Téléphone</dt><dd>+226 72 43 13 35</dd></div>
+          <div class="r"><dt>Chambres</dt><dd>20</dd></div>
+        </dl>
+      </div>
+      <div class="mapcard">
+        <div>
+          <b>Résidence A4S</b>
+          <p style="opacity:.7;margin:10px 0 0">N1 · Ouagadougou<br>Burkina Faso</p>
+        </div>
+        <a class="btn b-brick" href="https://www.google.com/maps/search/?api=1&query=R%C3%A9sidence+A4S+Ouagadougou&query_place_id=ChIJWYJyunCRLg4RZCz6yVcd2Co" target="_blank" rel="noopener">Ouvrir dans Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="fc">
+      <div>
+        <b>Résidence A4S</b>
+        N1, Ouagadougou, Burkina Faso.<br>
+        <a href="tel:+22672431335">+226 72 43 13 35</a><br>
+        <a data-wa="Bonjour, je vous contacte au sujet d'une réservation à la Résidence A4S.">Écrire sur WhatsApp</a>
+      </div>
+      <div><b>La maison</b><a href="#maison">Présentation</a><br><a href="#chambres">Chambres</a><br><a href="#galerie">Galerie</a></div>
+      <div><b>Réserver</b><a href="#reserver">Demande</a><br><a href="#acces">Accès</a><br><a href="#questions">Questions</a></div>
+    </div>
+    <div class="legal">
+      <span>Maquette de démonstration réalisée pour la Résidence A4S. Photos appartenant à l'établissement ; tarifs et disponibilités à confirmer par la réception.</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="w" data-wa="Bonjour, je voudrais réserver une chambre à la Résidence A4S.">WhatsApp</a>
+  <a class="t" href="tel:+22672431335">Appeler</a>
+</div>
+
+<div class="lb" id="lb">
+  <button class="x" id="lx">×</button><button class="p" id="lp">‹</button>
+  <img id="li" src="" alt=""><button class="n" id="ln">›</button>
+</div>
+
+<script>
+var WA="22672431335";
+function link(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t);}
+document.querySelectorAll("[data-wa]").forEach(function(e){e.href=link(e.getAttribute("data-wa"));e.target="_blank";e.rel="noopener";});
+var b=document.getElementById("burger"),s=document.getElementById("sheet");
+b.addEventListener("click",function(){s.classList.toggle("on");});
+s.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){s.classList.remove("on");});});
+var faq=document.getElementById("faq");
+faq.querySelectorAll(".q").forEach(function(q){
+  var btn=q.querySelector("button"),a=q.querySelector(".a");
+  btn.addEventListener("click",function(){
+    var was=q.classList.contains("on");
+    faq.querySelectorAll(".q").forEach(function(o){o.classList.remove("on");o.querySelector(".a").style.maxHeight=null;});
+    if(!was){q.classList.add("on");a.style.maxHeight=a.scrollHeight+"px";}
+  });
+});
+function iso(d){return d.toISOString().slice(0,10);}
+var din=document.getElementById("in"),dout=document.getElementById("out");
+var t0=new Date();din.min=iso(t0);din.value=iso(t0);
+var t1=new Date(t0.getTime()+86400000);dout.min=iso(t1);dout.value=iso(t1);
+function fr(v){if(!v)return"";var p=v.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function nights(){return Math.round((new Date(dout.value)-new Date(din.value))/86400000);}
+function note(){var n=nights(),el=document.getElementById("note");
+ if(!isFinite(n)||n<1){el.textContent="Choisissez une date de départ après l'arrivée.";return;}
+ el.textContent=n+(n>1?" nuits":" nuit")+" du "+fr(din.value)+" au "+fr(dout.value)+". Le message part sur WhatsApp, déjà rédigé.";}
+din.addEventListener("change",function(){var n=new Date(din.value);n.setDate(n.getDate()+1);dout.min=iso(n);if(new Date(dout.value)<=new Date(din.value))dout.value=iso(n);note();});
+dout.addEventListener("change",note);note();
+document.getElementById("bf").addEventListener("submit",function(e){
+ e.preventDefault();var n=nights();
+ if(!isFinite(n)||n<1){note();return;}
+ var msg="Bonjour Résidence A4S, je souhaite réserver. Arrivée le "+fr(din.value)+", départ le "+fr(dout.value)+" ("+n+(n>1?" nuits":" nuit")+"), "+document.getElementById("p").value+" personne(s). Pouvez-vous confirmer la disponibilité et le tarif ? Merci.";
+ window.open(link(msg),"_blank");
+});
+var imgs=Array.prototype.slice.call(document.querySelectorAll("#gal img"));
+var lb=document.getElementById("lb"),li=document.getElementById("li"),k=0;
+imgs.forEach(function(im,i){im.parentElement.addEventListener("click",function(){k=i;show();lb.classList.add("on");});});
+function show(){li.src=imgs[k].src;li.alt=imgs[k].alt;}
+document.getElementById("lx").addEventListener("click",function(){lb.classList.remove("on");});
+document.getElementById("lp").addEventListener("click",function(){k=(k-1+imgs.length)%imgs.length;show();});
+document.getElementById("ln").addEventListener("click",function(){k=(k+1)%imgs.length;show();});
+lb.addEventListener("click",function(e){if(e.target===lb)lb.classList.remove("on");});
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;
+ if(e.key==="Escape")lb.classList.remove("on");
+ if(e.key==="ArrowLeft")document.getElementById("lp").click();
+ if(e.key==="ArrowRight")document.getElementById("ln").click();});
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&e.target.classList.contains("rv"))e.target.classList.add("in");});},{threshold:.15});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e);});
+</script>
+</body>
+</html>
